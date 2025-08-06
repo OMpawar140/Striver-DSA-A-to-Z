@@ -287,7 +287,140 @@ void explainUnorderedSet(){
 
 }
 
+// map is a data structure that stores key-value pairs in sorted order based on keys.
+void explainMap(){
+    map<int, int>m;
+    m[1] = 2; // adding key-value pair {1: 2}
+    m[2] = 3; // adding key-value pair {1: 2
 
+    map<int , pair<int, int>>m1;
+    m1[1] = {2, 3}; // adding key-value pair {1: (2, 3)}
+    m1[2] = {4, 5}; // adding key-value pair {2: (4, 5)}
+    cout<<m1[1].first<<" "<<m1[1].second<<"\n"; // accessing the first and second elements of the pair at key 1
+    cout<<m1[2].first<<" "<<m1[2].second<<"\n"; // accessing the first and second elements of the pair at key 2
+
+    m.emplace(2);
+
+    for(auto it : m){
+        cout<<it.first<<" "<<it.second<<"\n"; // iterating through the map and printing key-value pairs
+    }
+
+    auto it = m.find(2); // finding the key 2 in the map
+    if(it != m.end()){
+        cout<<"Found: "<<it->first<<" "<<it->second<<"\n"; // if found, print the key and value
+    } else {
+        cout<<"Not Found\n"; // if not found, it will be equal to m.end()
+    }
+    m.erase(2); // removing the key 2 from the map
+    for(auto it : m){
+        cout<<it.first<<" "<<it.second<<"\n"; // iterating through the map after erasing a key-value pair
+    }
+    cout<<m.size()<<" "<<m.empty()<<"\n"; // size() returns the number of elements, empty() returns true if the map is empty
+    auto it1 = m.lower_bound(1); // finding the first key that is not less than 1
+    auto it2 = m.upper_bound(2); // finding the first key that is greater
+    cout<<"Lower Bound of 1: "<<it1->first<<" "<<it1->second<<"\n"; // will print the key-value pair for the lower bound
+}
+
+
+// multimap is a data structure that stores key-value pairs in sorted order based on keys, allowing multiple values for the same key.
+void explainMultimap(){
+    // everything is same as map, but it allows multiple values for the same key.
+    multimap<int, int>mm;
+    mm.insert({1, 2}); // adding key-value pair {1: 2}
+    mm.emplace(1, 3); // adding another value for the same key {1: 2, 1: 3}
+    mm.insert({2, 4}); // adding key-value pair {2: 4}
+    mm.emplace(2, 5); // adding another value for the same key {2: 4, 2: 5}
+    cout<<mm.size()<<" "<<mm.empty()<<"\n"; // size() returns the number 
+    // of elements, empty() returns true if the multimap is empty
+    for(auto it : mm){
+        cout<<it.first<<" "<<it.second<<"\n"; // iterating through the multimap and printing key-value pairs
+    }
+    auto it = mm.find(1); // finding the key 1 in the multimap
+    if(it != mm.end()){
+        cout<<"Found: "<<it->first<<" "<<it->second<<"\n"; // if found, print the key and value
+    } else {
+        cout<<"Not Found\n"; // if not found, it will be equal to mm.end()
+    }
+    mm.erase(1); // removing the key 1 from the multimap
+    for(auto it : mm){
+        cout<<it.first<<" "<<it.second<<"\n"; // iterating through the multimap after erasing a key-value pair
+    }
+    cout<<mm.size()<<" "<<mm.empty()<<"\n"; // size() returns the number of elements, empty() returns true if the multimap is empty
+    auto it1 = mm.lower_bound(1); // finding the first key that is not less than 1
+    auto it2 = mm.upper_bound(2); // finding the first key that is greater than 2
+    cout<<"Lower Bound of 1: "<<it1->first<<" "<<it1->second<<"\n"; // will print the key-value pair for the lower bound
+    cout<<"Upper Bound of 2: "<<it2->first<<" "<<it2->second<<"\n"; // will print the key-value pair for the upper bound
+
+    cout<<"\n"; 
+}
+
+// unordered_map is a data structure that stores key-value pairs in no particular order, allowing fast access to elements.
+void explainUnorderedMap(){
+    unordered_map<int, int>um;
+    // theory of unordered_map is similar to map, but it does not maintain any order of elements.
+    // time complexity of operations is O(1) on average.
+    um[1] = 2; // adding key-value pair {1: 2}
+    um[2] = 3; // adding key-value pair {1: 2, 2: 3}
+    um.emplace(3, 4); // adding key-value pair {1: 2, 2: 3, 3: 4}
+    cout<<um.size()<<" "<<um.empty()<<"\n"; // size() returns the number
+    vector<int>a = {3, 3, 3, 4, 4};
+    for(auto it : a){
+        um[it]++; // incrementing the value for the key it
+    }
+    for(auto it : um){
+        cout<<it.first<<" "<<it.second<<"\n"; // iterating through the unordered_map and printing key-value pairs
+    }
+}
+
+// sort is a function in C++ STL that sorts the elements of a container in ascending order by default.
+
+bool comp(pair<int, int> a, pair<int, int> b){
+    return a.first < b.first; // custom comparator to sort pairs based on the first element
+}
+
+void explainSort(){
+    vector<int>v = {5, 2, 3, 1, 4};
+    int arr[] = {5, 2, 3, 1, 4};
+    int n = sizeof(arr) / sizeof(arr[0]); // calculating the size of the array
+    sort(arr, arr + n); // sorting the array arr of size n in ascending order
+    sort(arr, arr + n, greater<int>()); // sorting the array arr of size n in descending order using a custom comparator
+    sort(v.begin(), v.end()); // sorting the vector v in ascending order
+
+    pair<int, int> a[] = {{5, 2}, {3, 1}, {4, 3}};
+    sort(a, a + 3 , comp); // sorting the array of pairs a based on the first element of the pairs using a custom comparator
+    for(auto it : a){
+        cout<<it.first<<" "<<it.second<<"\n"; // iterating through the sorted array of pairs and printing them
+    } // sorting the pairs in ascending order based on the first element {{3, 1}, {4, 3}, {5, 2}}
+}
+
+int num = 7;
+int cnt = __builtin_popcount(num); // counting the number of set bits in the binary representation of num
+int num1 = 18757775672627836875637825687;
+int cnt1 = __builtin_popcountll(num1); // counting the number of set bits in the binary representation of num using long long
+
+// string s = "hello";
+// sort(s.begin(), s.end()); // sorting the string s in ascending order
+// do{
+//     cout<<s<<"\n"; // printing all permutations of the string s
+// }while(next_permutation(s.begin(), s.end())); // generating the next permutation of the string s until all permutations are printed
+ 
+
+void explainNextPermutation(){
+    string s = "abc";
+    sort(s.begin(), s.end()); // sorting the string s in ascending order
+    do{
+        cout<<s<<"\n"; // printing all permutations of the string s
+    }while(next_permutation(s.begin(), s.end())); // generating the next permutation of the string s until all permutations are printed
+}
+
+// max_element is a function in C++ STL that returns an iterator to the largest element in a range.
+void explainMaxElement(){
+    vector<int>v = {5, 2, 3, 1, 4};
+    int num = *max_element(v.begin(), v.end()); // finding the maximum element in the vector v
+    cout<<"Max Element: "<<num<<"\n"; // dereferencing the iterator to get the value of the maximum element
+    auto it = max_element(v.begin(), v.end()); // getting the iterator to the maximum element
+    cout<<"Max Element using iterator: "<<*it<<"\n"; // dereferencing the iterator to get the value of the maximum element
+}
 
 int main()
 {
